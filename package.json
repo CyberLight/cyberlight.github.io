@@ -1,0 +1,13 @@
+{
+  "name": "my",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "homepage": "https://cyberlight.github.io/",
+  "scripts": {
+    "deploy": "gh-pages -d dist"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}
