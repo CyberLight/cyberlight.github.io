@@ -1,15 +1,130 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon"
-      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📟</text></svg>">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About CyberLight</title>
-    <script type="module" crossorigin src="/assets/index-W3nbCkou.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BdM4t5Oj.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Спаси Новый Год 2027!</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #060a1e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    overflow: hidden;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  #wrap {
+    text-align: center;
+    width: 100%;
+  }
+  /* Обёртка с тенью — статичная, композитору не надо перерисовывать
+     box-shadow каждый кадр вместе с содержимым канваса */
+  #cwrap {
+    display: inline-block;
+    border-radius: 13px;
+    box-shadow: 0 0 40px rgba(80,120,255,.25);
+  }
+  canvas {
+    display: block;
+    border: 3px solid #2a3a7a;
+    border-radius: 10px;
+    background: #0b1030;
+    /* десктоп: аккуратная полоска по центру, не на весь экран */
+    max-width: 96vw;
+    height: auto;
+    touch-action: none;
+  }
+  /* мобилка/планшет: во весь экран с сохранением пропорций */
+  @media (pointer: coarse) {
+    canvas {
+      width: min(100vw, calc(100vh * 960 / 340));
+      max-width: none;
+    }
+  }
+  #hint {
+    color: #7f8fc9;
+    font-size: 14px;
+    margin-top: 8px;
+    padding: 0 8px;
+  }
+  #credit {
+    color: #55639a;
+    font-size: 11px;
+    margin-top: 4px;
+    padding: 0 8px;
+    font-style: italic;
+  }
+  #fsBtn {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+    background: rgba(42, 58, 122, 0.6);
+    color: #cdd8ff;
+    border: 1px solid #3d55b0;
+    border-radius: 8px;
+    font-size: 20px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  #fsBtn:active { background: rgba(61, 85, 176, 0.9); }
+  #rotate {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: #060a1e;
+    color: #cdd8ff;
+    font-size: 22px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #rotate .icon { font-size: 60px; animation: spin 1.6s ease-in-out infinite; }
+  @keyframes spin {
+    0%, 20% { transform: rotate(0deg); }
+    60%, 100% { transform: rotate(90deg); }
+  }
+  @media (orientation: portrait) and (pointer: coarse) {
+    #rotate { display: flex; }
+  }
+</style>
+</head>
+<body>
+  <div id="wrap">
+    <div id="cwrap"><canvas id="game" width="960" height="340"></canvas></div>
+    <div id="hint">&#8593; / Пробел &mdash; прыжок &nbsp;|&nbsp; &#8595; &mdash; подскользнуться &nbsp;|&nbsp; M &mdash; звук вкл/выкл &nbsp;|&nbsp; 📱 тап слева &mdash; прыжок, тап справа &mdash; подкат &nbsp;|&nbsp; Спаси Новый Год 2027!</div>
+    <div id="credit">создано Qwen 4 35B Q4 XS + CyberLight</div>
+  </div>
+  <button id="fsBtn" title="На весь экран">⛶</button>
+  <div id="rotate">
+    <div class="icon">📱</div>
+    <div>Поверни телефон горизонтально 🐐❄️</div>
+  </div>
+
+  <script src="js/sound.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/game.js"></script>
+  <script>
+    document.getElementById('fsBtn').addEventListener('click', function () {
+      var el = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    });
+  </script>
+</body>
 </html>
